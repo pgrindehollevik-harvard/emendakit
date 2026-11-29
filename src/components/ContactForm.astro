@@ -51,6 +51,7 @@ const t = no
       more: "Noko meir? (valfritt)",
       perKit: "per skrin",
       shipping: "Frakt",
+      shippingEstimated: "Frakt, estimert",
       agreed: "etter avtale",
       exVat: "Totalt eks. mva",
       incVat: "inkl. mva",
@@ -77,6 +78,7 @@ const t = no
       more: "Anything else? (optional)",
       perKit: "per kit",
       shipping: "Shipping",
+      shippingEstimated: "Shipping, estimated",
       agreed: "agreed on order",
       exVat: "Total ex. VAT",
       incVat: "incl. VAT",
@@ -159,6 +161,7 @@ const config = JSON.stringify({
     qty: no ? "Tal" : "Quantity",
     unit: no ? "Pris per skrin" : "Price per kit",
     shipping: t.shipping,
+    shippingEstimated: t.shippingEstimated,
     exVat: t.exVat,
     incVat: no ? "Totalt inkl. mva" : "Total incl. VAT",
     agreed: t.agreed,
@@ -197,7 +200,7 @@ const config = JSON.stringify({
     <dl class="total" aria-live="polite">
       <dt data-row="kits"><span class="total-qty"></span> × <span class="total-unit"></span> {t.perKit}</dt>
       <dd data-row="kits" class="total-kits"></dd>
-      <dt>{t.shipping}</dt>
+      <dt class="total-shipping-label">{t.shipping}</dt>
       <dd class="total-shipping"></dd>
       <dt class="sum">{t.exVat}</dt>
       <dd class="sum total-ex"></dd>
@@ -285,7 +288,8 @@ const config = JSON.stringify({
     const cfg = JSON.parse(form.dataset.config!);
     const endpoint = form.dataset.endpoint!;
     const P = cfg.prices as {
-      tier1: number; tier2: number; tier2From: number; quoteFrom: number; shipping: number; vat: number;
+      tier1: number; tier2: number; tier2From: number; quoteFrom: number; shipping: number;
+      shippingKgPerKit: number; shippingBands: [number, number][]; vat: number;
     };
     const L = cfg.labels as Record<string, string>;
 
@@ -312,14 +316,22 @@ const config = JSON.stringify({
 
     const quantity = () => Math.max(1, Math.min(999, parseInt(qty.value, 10) || 1));
 
+    const estimateShipping = (n: number) => {
+      const kg = n * P.shippingKgPerKit;
+      const band = P.shippingBands.find(([maxKg]) => kg <= maxKg) ?? P.shippingBands[P.shippingBands.length - 1];
+      return band[1];
+    };
+
     /** Price breakdown for the current quantity. null when 50+ (quote). */
     const price = () => {
       const n = quantity();
       if (n >= P.quoteFrom) return null;
       const unit = n >= P.tier2From ? P.tier2 : P.tier1;
-      const shipping = n >= P.tier2From ? null : P.shipping;
-      const ex = n * unit + (shipping ?? 0);
-      return { n, unit, kits: n * unit, shipping, ex, inc: ex * (1 + P.vat) };
+      // 1 to 4 kits: flat shipping per order. From 5 kits: estimated from the shipment weight, confirmed on order.
+      const estimated = n >= P.tier2From;
+      const shipping = estimated ? estimateShipping(n) : P.shipping;
+      const ex = n * unit + shipping;
+      return { n, unit, kits: n * unit, shipping, estimated, ex, inc: ex * (1 + P.vat) };
     };
 
     const text = (sel: string, value: string) => {
@@ -332,6 +344,7 @@ const config = JSON.stringify({
       const box = form.querySelector<HTMLElement>(".total")!;
       box.classList.toggle("is-quote", p === null);
       if (!p) {
+        text(".total-shipping-label", L.shipping);
         text(".total-shipping", L.agreed);
         text(".total-ex", L.onRequest);
         return;
@@ -339,7 +352,8 @@ const config = JSON.stringify({
       text(".total-qty", String(p.n));
       text(".total-unit", kr(p.unit));
       text(".total-kits", kr(p.kits));
-      text(".total-shipping", p.shipping === null ? L.agreed : kr(p.shipping));
+      text(".total-shipping-label", p.estimated ? L.shippingEstimated : L.shipping);
+      text(".total-shipping", kr(p.shipping));
       text(".total-ex", kr(p.ex));
       text(".total-inc", kr(p.inc));
     };
@@ -407,7 +421,7 @@ const config = JSON.stringify({
         subject = `${p ? c.subject : c.quoteSubject}: ${n} ${L.pcs} ${product.value}`;
         if (p) {
           data[L.unit] = kr(p.unit);
-          data[L.shipping] = p.shipping === null ? L.agreed : kr(p.shipping);
+          data[p.estimated ? L.shippingEstimated : L.shipping] = kr(p.shipping);
           data[L.exVat] = kr(p.ex);
           data[L.incVat] = kr(p.inc);
         } else {

@@ -21,7 +21,14 @@ export const SITE = {
     tier2: 3390, // 5 til 49 skrin
     tier2From: 5,
     quoteFrom: 50, // 50+ etter avtale
-    shipping: 249, // per ordre, 1 til 4 skrin; 5+ avtales
+    shipping: 249, // per ordre, 1 til 4 skrin
+    /**
+     * Fraktestimat frå 5 skrin, stadfesta ved bestilling. Bring «Pakke til bedrift»
+     * listepris per sending etter samla vekt (sone 4, gjeld frå 01.07.2026) pluss
+     * ca. 8 % drivstoff- og bomtillegg, runda til nærmaste 5 kr. [maks kg, kr eks. mva].
+     */
+    shippingKgPerKit: 1.5, // 1,4 kg skrin pluss emballasje
+    shippingBands: [[10, 425], [15, 480], [20, 540], [25, 600], [30, 660], [35, 725], [40, 790], [50, 910], [60, 1035], [70, 1165], [80, 1290]],
     vat: 0.25,
   },
   /** "no" is Norwegian in nynorsk (language tag nn-NO); the key stays "no" for file names and routes. */

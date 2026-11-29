@@ -15,14 +15,14 @@ const products = no
   : ["EmendaKit Anaphylaxis Healthcare", "EmendaKit Anaphylaxis Dental"];
 
 const orgTypes = no
-  ? ["sykehusavdeling", "tannklinikk", "legekontor", "kommune", "annen virksomhet"]
+  ? ["ei sjukehusavdeling", "ein tannklinikk", "eit legekontor", "ein kommune", "ei anna verksemd"]
   : ["hospital department", "dental clinic", "GP practice", "municipality", "other organisation"];
 
 const intents = no
   ? [
       { key: "question", label: "Ta kontakt" },
       { key: "order", label: "Bestill skrin" },
-      { key: "custom", label: "Tilpasset skrin" },
+      { key: "custom", label: "Tilpassa skrin" },
       { key: "training", label: "Opplæring" },
     ]
   : [
@@ -34,30 +34,30 @@ const intents = no
 
 const t = no
   ? {
-      intents: "Hva gjelder det",
-      weAre: "Vi er en",
+      intents: "Kva gjeld det",
+      weAre: "Vi er",
       andOrder: "og bestiller",
       pcs: "stk",
-      needCustom: "og trenger et skrin tilpasset",
-      customPlaceholder: "f.eks. barn, ambulanse",
+      needCustom: "og treng eit skrin tilpassa",
+      customPlaceholder: "t.d. barn, ambulanse",
       weAreAbout: "Vi er ca.",
-      staffTraining: "ansatte som trenger opplæring i bruk av skrinet.",
-      question: "Hva gjelder det?",
-      name: "Navn",
+      staffTraining: "tilsette som treng opplæring i bruk av skrinet.",
+      question: "Kva gjeld det?",
+      name: "Namn",
       email: "E-post",
       orgNo: "Org.nr",
       orgNoHint: "for EHF-faktura",
       address: "Leveringsadresse",
-      more: "Noe mer? (valgfritt)",
+      more: "Noko meir? (valfritt)",
       perKit: "per skrin",
       shipping: "Frakt",
-      agreed: "avtales",
+      agreed: "etter avtale",
       exVat: "Totalt eks. mva",
       incVat: "inkl. mva",
       onRequest: "Pris etter avtale",
-      noMeds: "Skrinet leveres uten legemidler.",
+      noMeds: "Skrinet blir levert utan legemiddel.",
       sending: "Sender …",
-      error: "Noe gikk galt under sendingen. Send oss en e-post direkte:",
+      error: "Noko gjekk galt under sendinga. Send oss ein e-post direkte:",
     }
   : {
       intents: "What is it about",
@@ -91,31 +91,31 @@ const copy = no
   ? {
       order: {
         button: "Bestill {n} skrin",
-        quoteButton: "Be om tilbud",
-        after: "Ordrebekreftelse på e-post. Betaling via faktura. Levering ca. 2 til 3 uker.",
-        quoteAfter: "Tilbud på e-post innen én virkedag.",
-        success: "Takk. Bestillingen er sendt. Kjersti sender ordrebekreftelse på e-post innen én virkedag. Betaling via faktura.",
-        quoteSuccess: "Takk. Du får tilbud på e-post innen én virkedag.",
-        subject: "Bestilling fra nettsiden",
-        quoteSubject: "Tilbudsforespørsel fra nettsiden",
+        quoteButton: "Be om tilbod",
+        after: "Ordrestadfesting på e-post. Betaling via faktura. Levering ca. 2 til 3 veker.",
+        quoteAfter: "Tilbod på e-post innan éin verkedag.",
+        success: "Takk. Bestillinga er sendt. Kjersti sender ordrestadfesting på e-post innan éin verkedag. Betaling via faktura.",
+        quoteSuccess: "Takk. Du får tilbod på e-post innan éin verkedag.",
+        subject: "Bestilling frå nettsida",
+        quoteSubject: "Tilbodsførespurnad frå nettsida",
       },
       custom: {
         button: "Send",
-        after: "Kjersti tar kontakt innen én virkedag.",
-        success: "Takk. Kjersti tar kontakt innen én virkedag.",
-        subject: "Tilpasset skrin",
+        after: "Kjersti tek kontakt innan éin verkedag.",
+        success: "Takk. Kjersti tek kontakt innan éin verkedag.",
+        subject: "Tilpassa skrin",
       },
       training: {
         button: "Avtal opplæring",
-        after: "Forslag til tidspunkt innen én virkedag.",
-        success: "Takk. Du får forslag til tidspunkt innen én virkedag.",
+        after: "Forslag til tidspunkt innan éin verkedag.",
+        success: "Takk. Du får forslag til tidspunkt innan éin verkedag.",
         subject: "Opplæring",
       },
       question: {
         button: "Send",
-        after: "Kjersti svarer innen én virkedag.",
-        success: "Takk. Kjersti svarer innen én virkedag.",
-        subject: "Henvendelse fra nettsiden",
+        after: "Kjersti svarar innan éin verkedag.",
+        success: "Takk. Kjersti svarar innan éin verkedag.",
+        subject: "Førespurnad frå nettsida",
       },
     }
   : {
@@ -154,9 +154,9 @@ const config = JSON.stringify({
   prices: PRICES,
   copy,
   labels: {
-    intent: no ? "Henvendelse" : "Enquiry",
+    intent: no ? "Førespurnad" : "Enquiry",
     product: no ? "Produkt" : "Product",
-    qty: no ? "Antall" : "Quantity",
+    qty: no ? "Tal" : "Quantity",
     unit: no ? "Pris per skrin" : "Price per kit",
     shipping: t.shipping,
     exVat: t.exVat,
@@ -183,11 +183,11 @@ const config = JSON.stringify({
   <div class="panel" data-for="order">
     <p class="sentence">
       {t.weAre}
-      <select name={no ? "Virksomhet" : "Organisation type"} aria-label={no ? "Type virksomhet" : "Organisation type"}>
+      <select name={no ? "Verksemd" : "Organisation type"} aria-label={no ? "Type verksemd" : "Organisation type"}>
         {orgTypes.map((o) => <option value={o}>{o}</option>)}
       </select>
       {t.andOrder}
-      <input class="qty" name={no ? "Antall" : "Quantity"} type="number" inputmode="numeric" min="1" max="999" value="5" required aria-label={no ? "Antall skrin" : "Number of kits"} />
+      <input class="qty" name={no ? "Tal" : "Quantity"} type="number" inputmode="numeric" min="1" max="999" value="5" required aria-label={no ? "Tal på skrin" : "Number of kits"} />
       {t.pcs}
       <select class="product" name={no ? "Produkt" : "Product"} aria-label={no ? "Produkt" : "Product"}>
         {products.map((p) => <option value={p}>{p}</option>)}
@@ -210,18 +210,18 @@ const config = JSON.stringify({
   <div class="panel" data-for="custom">
     <p class="sentence">
       {t.weAre}
-      <select name={no ? "Virksomhet" : "Organisation type"} aria-label={no ? "Type virksomhet" : "Organisation type"}>
+      <select name={no ? "Verksemd" : "Organisation type"} aria-label={no ? "Type verksemd" : "Organisation type"}>
         {orgTypes.map((o) => <option value={o}>{o}</option>)}
       </select>
       {t.needCustom}
-      <input class="wide" name={no ? "Tilpasset for" : "Adapted for"} type="text" placeholder={t.customPlaceholder} required aria-label={no ? "Behov" : "Need"} />
+      <input class="wide" name={no ? "Tilpassa for" : "Adapted for"} type="text" placeholder={t.customPlaceholder} required aria-label={no ? "Behov" : "Need"} />
     </p>
   </div>
 
   <div class="panel" data-for="training">
     <p class="sentence">
       {t.weAreAbout}
-      <input class="qty" name={no ? "Antall ansatte" : "Number of staff"} type="number" inputmode="numeric" min="1" value="10" required aria-label={no ? "Antall ansatte" : "Number of staff"} />
+      <input class="qty" name={no ? "Tal på tilsette" : "Number of staff"} type="number" inputmode="numeric" min="1" value="10" required aria-label={no ? "Tal på tilsette" : "Number of staff"} />
       {t.staffTraining}
     </p>
   </div>

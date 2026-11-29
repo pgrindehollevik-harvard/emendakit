@@ -108,7 +108,7 @@ Each video page emits `VideoObject` JSON-LD:
   "duration": "PT2M14S",
   "contentUrl": "https://www.emendakit.com/videos/vid-anaf-1.mp4",
   "transcript": "[…full Norwegian transcript here…]",
-  "inLanguage": "nb-NO",
+  "inLanguage": "nn-NO",
   "isFamilyFriendly": true,
   "publisher": {
     "@type": "Organization",

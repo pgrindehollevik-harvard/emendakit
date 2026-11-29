@@ -21,9 +21,6 @@ const products = (await getCollection("products", ({ data }) => data.locale === 
       <div>
         <h1>Anaphylaxis kits for healthcare services.</h1>
       </div>
-      <p class="lede">
-        The same clinical framework, two different uses.
-      </p>
     </div>
   </section>
 
@@ -41,7 +38,7 @@ const products = (await getCollection("products", ({ data }) => data.locale === 
             priceLabel={p.data.priceLabel}
             linkLabel="Product details"
             orderHref={`/en/contact?topic=${encodeURIComponent(p.data.title)}`}
-            orderLabel="Order now"
+            orderLabel="Order"
           />
         ))}
       </div>
@@ -74,12 +71,6 @@ const products = (await getCollection("products", ({ data }) => data.locale === 
     margin: 0;
     font-size: clamp(42px, 6vw, 72px);
     line-height: 0.98;
-  }
-  .lede {
-    margin: 0;
-    color: var(--color-ink-2);
-    font-size: 19px;
-    line-height: 1.55;
   }
   .listing { padding: 24px 0 96px; }
   .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }

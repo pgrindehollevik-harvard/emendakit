@@ -31,10 +31,10 @@
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   /* radii */
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-  --radius-xl: 24px;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
   --radius-pill: 999px;
 
   /* easing */

@@ -80,11 +80,11 @@ Use a 4 px grid. Vertical rhythm in rem (`1`, `1.5`, `2`, `3`, `4`, `5`, `6` rem
 
 | Token              | Value  | Use                                |
 |--------------------|--------|------------------------------------|
-| `--radius-sm`      | `6 px` | Inline pills, mono labels          |
-| `--radius-md`      | `12 px`| Buttons, small cards               |
-| `--radius-lg`      | `20 px`| Standard cards                     |
-| `--radius-xl`      | `24 px`| Hero photo, big content frames     |
-| `--radius-pill`    | `999px`| Buttons, language toggle, hero tag |
+| `--radius-sm`      | `0`    | Inline pills, mono labels          |
+| `--radius-md`      | `0`   | Buttons, small cards               |
+| `--radius-lg`      | `0`   | Standard cards                     |
+| `--radius-xl`      | `0`   | Hero photo, big content frames     |
+| `--radius-pill`    | `999 px` | Buttons, language toggle, hero tag |
 
 Never use rounded corners on single-sided borders (`border-left` etc.) — they don't render right.
 
@@ -115,7 +115,7 @@ Implement these in `src/components/`:
 ## Voice
 
 Norwegian (primary):
-- Bokmål, never nynorsk.
+- Nynorsk, never bokmål.
 - Precise, clinical, lightly informal where appropriate. Kjersti and Gregers' voice — anesthesiologist + jordmor — both pragmatic, both anti-fluff.
 - Use clinical terms confidently (`anafylaksi`, `intramuskulær`, `mg/ml`) without explaining them. The reader is a clinician.
 - No exclamation marks. No "Vi er stolte av…". No emojis.

@@ -65,7 +65,7 @@ const products = (await getCollection("products", ({ data }) => data.locale === 
             priceLabel={p.data.priceLabel}
             linkLabel="Product details"
             orderHref={`/en/contact?topic=${encodeURIComponent(p.data.title)}`}
-            orderLabel="Order now"
+            orderLabel="Order"
           />
         ))}
       </div>
@@ -86,10 +86,7 @@ const products = (await getCollection("products", ({ data }) => data.locale === 
 
   <section class="founders">
     <div class="container">
-      <div class="founders-head" data-reveal>
-        <h2>Built from clinical experience. One system for emergencies.</h2>
-      </div>
-      <div class="founders-grid">
+      <div class="founders-grid" data-reveal style="--reveal-delay: 100ms">
         <FounderCard
           image={kjerstiPhoto}
           imageAlt="Kjersti Grinde, midwife and founder of EmendaKit"
@@ -202,13 +199,6 @@ const products = (await getCollection("products", ({ data }) => data.locale === 
     padding: 96px 0;
     background: var(--color-cyan-soft);
     border-top: 1px solid var(--color-rule);
-  }
-  .founders-head { text-align: center; margin-bottom: 48px; }
-  .founders-head h2 {
-    font-family: var(--font-display); font-size: clamp(32px, 3.6vw, 44px); font-weight: 500;
-    letter-spacing: -0.025em; line-height: 1.05;
-    margin: 0 auto;
-    max-width: 22ch;
   }
   .founders-grid {
     display: grid;

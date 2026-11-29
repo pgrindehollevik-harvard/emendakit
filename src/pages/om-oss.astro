@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import BaseLayout from "~/layouts/BaseLayout.astro";
+import AboutDigest from "~/components/AboutDigest.astro";
 import kjerstiPhoto from "~/assets/photos/founder-kjersti-portrait.jpg";
 ---
 
@@ -8,7 +9,7 @@ import kjerstiPhoto from "~/assets/photos/founder-kjersti-portrait.jpg";
   locale="no"
   altUrl="/en/about"
   title="Om oss · EmendaKit AS"
-  description="EmendaKit AS ble etablert i Florø i 2022 av jordmor Kjersti Grinde. Anafylaksiskrinet ble utviklet etter en akuttsituasjon ved Helse Førde."
+  description="EmendaKit AS blei etablert i Florø i 2022 av jordmor Kjersti Grinde. Anafylaksiskrinet blei utvikla etter ein akuttsituasjon ved Helse Førde."
 >
   <section class="about">
     <div class="container about-grid">
@@ -17,17 +18,19 @@ import kjerstiPhoto from "~/assets/photos/founder-kjersti-portrait.jpg";
         <figcaption>Kjersti Grinde, gründer og jordmor</figcaption>
       </figure>
       <div class="story">
-        <h1>Det startet med en akuttsituasjon.</h1>
-        <p>I 2019 fikk en pasient anafylaktisk sjokk. Som jordmor ved Kvinneklinikken i Helse Førde fant ikke Kjersti Grinde et skrin som dekket behovet, og utviklet et eget sammen med leger, sykepleiere og farmasøyter.</p>
-        <p>EmendaKit AS ble etablert i Florø i 2022, og i 2023 tok Helse Førde løsningen i bruk med 120 skrin.</p>
+        <h1>Det heile starta med ein akuttsituasjon.</h1>
+        <p>I 2019 fekk ein pasient anafylaktisk sjokk. Som jordmor ved Kvinneklinikken i Helse Førde fann ikkje Kjersti Grinde eit skrin som dekte behovet, og utvikla eit eige saman med legar, sjukepleiarar og farmasøytar.</p>
+        <p>EmendaKit AS blei etablert i Florø i 2022, og i 2023 tok Helse Førde løysinga i bruk med 120 skrin.</p>
       </div>
     </div>
   </section>
+
+  <AboutDigest locale="no" />
 </BaseLayout>
 
 <style>
   .container { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
-  .about { padding: 80px 0 96px; }
+  .about { padding: 80px 0 88px; }
   .about-grid {
     display: grid;
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);

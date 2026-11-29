@@ -24,6 +24,7 @@ export const SITE = {
     shipping: 249, // per ordre, 1 til 4 skrin; 5+ avtales
     vat: 0.25,
   },
+  /** "no" is Norwegian in nynorsk (language tag nn-NO); the key stays "no" for file names and routes. */
   defaultLocale: "no" as const,
   locales: ["no", "en"] as const,
   taglines: {
@@ -57,7 +58,7 @@ export function getLocalizedUrl(
 
 /** "29. september 2023" / "29 September 2023" */
 export function formatDate(date: Date, locale: Locale): string {
-  return new Intl.DateTimeFormat(locale === "no" ? "nb-NO" : "en-GB", {
+  return new Intl.DateTimeFormat(locale === "no" ? "nn-NO" : "en-GB", {
     day: "numeric",
     month: "long",
     year: "numeric",

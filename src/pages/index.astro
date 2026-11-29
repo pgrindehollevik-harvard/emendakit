@@ -20,18 +20,18 @@ const products = (await getCollection("products", ({ data }) => data.locale === 
 <BaseLayout
   locale="no"
   altUrl="/en/"
-  title="EmendaKit: Anafylaksiskrin designet og bygget i Norge"
-  description="EmendaKit utvikler anafylaksiskrin for sykehus, ambulanse, fødestue og tannlegeklinikk. Utviklet av jordmor med bred erfaring fra akuttmedisin."
+  title="EmendaKit: Anafylaksiskrin designa og bygd i Noreg"
+  description="EmendaKit utviklar anafylaksiskrin for sjukehus, ambulanse, fødestove og tannlegeklinikk. Utvikla av jordmor med brei erfaring frå akuttmedisin."
 >
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy" data-reveal>
         <h1 class="display">
-          Et akuttskrin designet <span>for når hvert sekund teller.</span>
+          Eit akuttskrin designa <span>for når kvart sekund tel.</span>
         </h1>
         <p class="lede">
-          Anafylaksiskrin utviklet av jordmor Kjersti Grinde. Vanntett, støtsikkert
-          og i tråd med norsk anafylaksiveileder.
+          Anafylaksiskrin utvikla av jordmor Kjersti Grinde. Vasstett, støytsikkert
+          og i tråd med norsk anafylaksirettleiar.
         </p>
         <a href="/kontakt?emne=bestill" class="hero-cta"><span class="dot"></span> Bestill skrin</a>
       </div>
@@ -51,7 +51,7 @@ const products = (await getCollection("products", ({ data }) => data.locale === 
   <section class="products">
     <div class="container">
       <div class="products-head" data-reveal>
-        <h2>Klargjort for akutte situasjoner.</h2>
+        <h2>Klargjort for akutte situasjonar.</h2>
       </div>
       <div class="product-grid">
         {products.map((p, i) => (
@@ -76,33 +76,30 @@ const products = (await getCollection("products", ({ data }) => data.locale === 
     <div class="container" data-reveal>
       <SectionField
         image={fieldAmbulancePhoto}
-        imageAlt="Inne i luftambulansen: pasientbehandling med anafylaksiskrinet tilgjengelig"
-        title="EmendaKit ble til i akutte situasjoner, ikke i et møterom."
+        imageAlt="Inne i luftambulansen: pasientbehandling med anafylaksiskrinet tilgjengeleg"
+        title="EmendaKit blei til i ein akuttsituasjon, ikkje på eit møterom."
         quote="«Det kjennest trygt å ha skrinet tilgjengeleg i situasjonar der anafylaksi kan oppstå. Pasientane uttrykker at dette er ei tryggheit for dei også.»"
-        attribution="Arve Varden, administrerende direktør i Helse Førde, mars 2026."
+        attribution="Arve Varden, administrerande direktør i Helse Førde, mars 2026."
       />
     </div>
   </section>
 
   <section class="founders">
     <div class="container">
-      <div class="founders-head" data-reveal>
-        <h2>Én stemme fra praksis. Ett system for akutte situasjoner.</h2>
-      </div>
       <div class="founders-grid" data-reveal style="--reveal-delay: 100ms">
         <FounderCard
           image={kjerstiPhoto}
           imageAlt="Kjersti Grinde, jordmor og gründer av EmendaKit"
           name="Kjersti Grinde, gründer og jordmor"
-          bio="Jordmor med bred erfaring fra akuttmedisin, fagutvikling og medisinsk simulering. Utviklet EmendaKit med utgangspunkt i klinisk praksis."
+          bio="Jordmor med brei erfaring frå akuttmedisin, fagutvikling og medisinsk simulering. Utvikla EmendaKit med utgangspunkt i klinisk praksis."
         />
       </div>
     </div>
   </section>
 
   <CTAStrip
-    title="Trenger dere et skrin tilpasset deres behov?"
-    body="Vi utvikler akuttskrin sammen med dere: for fødeavdelinger, ambulanse og tannklinikker, og for miljøer utenfor helsetjenesten."
+    title="Treng de eit skrin tilpassa dykkar behov?"
+    body="Vi utviklar akuttskrin saman med dykk: for fødeavdelingar, ambulanse og tannklinikkar, og for miljø utanfor helsetenesta."
     primary={{ href: "/kontakt?emne=Behovstilpasset%20skrin", label: "Be om designsamtale →" }}
     secondary={{ href: "mailto:kjersti@emendakit.com", label: "kjersti@emendakit.com" }}
   />
@@ -203,13 +200,6 @@ const products = (await getCollection("products", ({ data }) => data.locale === 
     padding: 96px 0;
     background: var(--color-cyan-soft);
     border-top: 1px solid var(--color-rule);
-  }
-  .founders-head { text-align: center; margin-bottom: 48px; }
-  .founders-head h2 {
-    font-family: var(--font-display); font-size: clamp(32px, 3.6vw, 44px); font-weight: 500;
-    letter-spacing: -0.025em; line-height: 1.05;
-    margin: 0 auto;
-    max-width: 22ch;
   }
   .founders-grid {
     display: grid;

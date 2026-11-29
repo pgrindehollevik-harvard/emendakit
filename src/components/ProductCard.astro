@@ -33,12 +33,12 @@ const {
   image2,
   image2Alt,
   image2Label,
-  prevLabel = "Forrige bilde",
-  nextLabel = "Neste bilde",
+  prevLabel = "Førre bilete",
+  nextLabel = "Neste bilete",
   priceLabel = "3 590 kr eks. mva",
-  linkLabel = "Produktdetaljer",
+  linkLabel = "Produktdetaljar",
   orderHref,
-  orderLabel = "Bestill nå",
+  orderLabel = "Bestill",
   variant = productNumber === 1 ? "clinic" : "dental",
 } = Astro.props;
 
@@ -97,11 +97,10 @@ const heading = title.replace(/ (Anafylaksi|Anaphylaxis)\b/, "");
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    transition: transform 0.4s var(--ease-soft), box-shadow 0.4s var(--ease-soft);
+    transition: transform 0.4s var(--ease-soft);
   }
   .product-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 20px 48px rgb(18 37 68 / 0.08);
   }
   .product-img {
     position: relative;

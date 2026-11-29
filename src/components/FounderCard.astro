@@ -9,12 +9,14 @@ interface Props {
   imageAlt?: string;
   imageStamp?: string;
   accent?: "warm" | "cool";
+  href?: string;             // whole card links here (About page)
 }
 
-const { name, bio, image, imageAlt = name, imageStamp, accent = "warm" } = Astro.props;
+const { name, bio, image, imageAlt = name, imageStamp, accent = "warm", href } = Astro.props;
+const Tag = href ? "a" : "article";
 ---
 
-<article class="founder">
+<Tag class="founder" href={href}>
   <figure class:list={["founder-photo", `accent-${accent}`]}>
     {image ? (
       <Image src={image} alt={imageAlt} widths={[400, 600, 800]} sizes="(min-width: 1024px) 30vw, 100vw" />
@@ -27,7 +29,7 @@ const { name, bio, image, imageAlt = name, imageStamp, accent = "warm" } = Astro
     <h3>{name}</h3>
     <p>{bio}</p>
   </div>
-</article>
+</Tag>
 
 <style>
   .founder {
@@ -35,6 +37,18 @@ const { name, bio, image, imageAlt = name, imageStamp, accent = "warm" } = Astro
     border: 1px solid var(--color-rule);
     border-radius: var(--radius-lg);
     overflow: hidden;
+  }
+  a.founder {
+    display: block;
+    color: inherit;
+    transition: border-color 160ms var(--ease-soft);
+  }
+  a.founder:hover,
+  a.founder:focus-visible {
+    border-color: var(--color-navy);
+  }
+  a.founder:hover h3 {
+    color: var(--color-navy);
   }
   .founder-photo {
     margin: 0;

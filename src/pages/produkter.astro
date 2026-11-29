@@ -14,16 +14,13 @@ const products = (await getCollection("products", ({ data }) => data.locale === 
   locale="no"
   altUrl="/en/products"
   title="Anafylaksiskrin · EmendaKit Anafylaksi Helse og Tannklinikk"
-  description="To anafylaksiskrin på samme kliniske rammeverk: EmendaKit Anafylaksi Helse for helsetjenesten og EmendaKit Anafylaksi Tannklinikk for tannklinikker. Klargjort i tråd med nasjonale retningslinjer for anafylaksi."
+  description="To anafylaksiskrin på same kliniske rammeverk: EmendaKit Anafylaksi Helse for helsetenesta og EmendaKit Anafylaksi Tannklinikk for tannklinikkar. Klargjort i tråd med nasjonale retningslinjer for anafylaksi."
 >
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <h1>Anafylaksiskrin for norske helsetjenester.</h1>
+        <h1>Anafylaksiskrin for norske helsetenester.</h1>
       </div>
-      <p class="lede">
-        Samme kliniske rammeverk, to ulike bruk.
-      </p>
     </div>
   </section>
 
@@ -47,9 +44,9 @@ const products = (await getCollection("products", ({ data }) => data.locale === 
   </section>
 
   <CTAStrip
-    title="Trenger dere et skrin tilpasset deres behov?"
-    body="Vi tilpasser akuttskrin for miljøer med særskilte behov."
-    primary={{ href: "/tjenester/behovstilpasset", label: "Behovstilpasset skrin →" }}
+    title="Treng de eit skrin tilpassa dykkar behov?"
+    body="Vi tilpassar akuttskrin for miljø med særskilde behov."
+    primary={{ href: "/tjenester/behovstilpasset", label: "Behovstilpassa skrin →" }}
     secondary={{ href: "mailto:kjersti@emendakit.com", label: "kjersti@emendakit.com" }}
   />
 </BaseLayout>
@@ -72,12 +69,6 @@ const products = (await getCollection("products", ({ data }) => data.locale === 
     margin: 0;
     font-size: clamp(42px, 6vw, 72px);
     line-height: 0.98;
-  }
-  .lede {
-    margin: 0;
-    color: var(--color-ink-2);
-    font-size: 19px;
-    line-height: 1.55;
   }
   .listing { padding: 24px 0 96px; }
   .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }

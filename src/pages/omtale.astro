@@ -13,7 +13,7 @@ const entries: ReferenceEntry[] = await Promise.all(
     title: p.data.title,
     url: p.data.url,
     urlLabel: p.data.url ? `Les hos ${p.data.outlet.split(" · ")[0]}` : undefined,
-    note: p.data.paywalled ? "Krever abonnement" : undefined,
+    note: p.data.paywalled ? "Krev abonnement" : undefined,
     Content: (await p.render()).Content,
   })),
 );
@@ -23,9 +23,9 @@ const entries: ReferenceEntry[] = await Promise.all(
   locale="no"
   altUrl="/en/press"
   title="Omtale · EmendaKit"
-  description="Omtale av EmendaKit og anafylaksiskrinet i media: Helse Førde, Firda, Aksello og Drivkraft om jordmoren som utviklet et standardisert skrin for allergisk sjokk."
+  description="Omtale av EmendaKit og anafylaksiskrinet i media: Helse Førde, Firda, Aksello og Drivkraft om jordmora som utvikla eit standardisert skrin for allergisk sjokk."
   heading="EmendaKit i media."
-  lede="Omtaler av anafylaksiskrinet, nyeste først."
+  lede="Omtalar av anafylaksiskrinet, nyaste først."
   entries={entries}
   cta={{
     title: "Presse eller fagmedia?",

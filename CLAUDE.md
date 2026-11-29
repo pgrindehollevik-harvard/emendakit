@@ -87,7 +87,7 @@ Everything visual must match `design/DESIGN.md`. No teal `#2A7C6F` from the old 
 
 ## Voice
 
-- **Norwegian (primary):** bokmål, never nynorsk. Precise, lightly informal where appropriate. Clinical terms used confidently. No exclamation marks. No marketing fluff. Kjersti and Gregers' voice — both anti-fluff clinicians.
+- **Norwegian (primary):** nynorsk, never bokmål (Peter switched the site to nynorsk on 2026-11-28; prefer "blei" over "vart"). Precise, lightly informal where appropriate. Clinical terms used confidently. No exclamation marks. No marketing fluff. Kjersti and Gregers' voice — both anti-fluff clinicians.
 - **English:** neutral international clinical English. ml/mg/IM/IV (no US units). Same anti-fluff posture.
 - See `design/DESIGN.md` for the full voice section.
 

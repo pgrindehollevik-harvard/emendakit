@@ -14,20 +14,14 @@ const currentPath = Astro.url.pathname;
 const nav = locale === "no"
   ? [
       { href: "/produkter", label: "Anafylaksiskrin", active: currentPath.startsWith("/produkt") || currentPath === "/produkter" },
-      { href: "/opplaering", label: "Opplæringsfilmer", active: currentPath.startsWith("/opplaering") },
+      { href: "/opplaering", label: "Opplæringsfilmar", active: currentPath.startsWith("/opplaering") },
       { href: "/om-oss", label: "Om oss", active: currentPath.startsWith("/om-oss") },
-      { href: "/samarbeidspartnere", label: "Partnere", active: currentPath.startsWith("/samarbeidspartnere") },
-      { href: "/omtale", label: "Omtale", active: currentPath.startsWith("/omtale") },
-      { href: "/erfaringer", label: "Erfaringer", active: currentPath.startsWith("/erfaringer") },
       { href: "/kontakt", label: "Kontakt", active: currentPath.startsWith("/kontakt") },
     ]
   : [
       { href: "/en/products", label: "Anaphylaxis kits", active: currentPath.startsWith("/en/product") || currentPath === "/en/products" },
       { href: "/en/training", label: "Training videos", active: currentPath.startsWith("/en/training") },
       { href: "/en/about", label: "About", active: currentPath.startsWith("/en/about") },
-      { href: "/en/partners", label: "Partners", active: currentPath.startsWith("/en/partners") },
-      { href: "/en/press", label: "Press", active: currentPath.startsWith("/en/press") },
-      { href: "/en/testimonials", label: "Testimonials", active: currentPath.startsWith("/en/testimonials") },
       { href: "/en/contact", label: "Contact", active: currentPath.startsWith("/en/contact") },
     ];
 
@@ -38,10 +32,10 @@ const menuLabel = locale === "no" ? "Meny" : "Menu";
 
 <header>
   <div class="container nav">
-    <a href={locale === "no" ? "/" : "/en/"} class="brand" aria-label="EmendaKit hjem">
+    <a href={locale === "no" ? "/" : "/en/"} class="brand" aria-label="EmendaKit heim">
       <img src={logo.src} alt="EmendaKit" width="160" height="28" />
     </a>
-    <nav class="nav-links" aria-label="Hovedmeny">
+    <nav class="nav-links" aria-label="Hovudmeny">
       {nav.map((item) => (
         <a href={item.href} class={item.active ? "current" : ""} aria-current={item.active ? "page" : undefined}>
           {item.label}

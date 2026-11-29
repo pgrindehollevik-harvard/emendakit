@@ -13,7 +13,7 @@ const entries: ReferenceEntry[] = await Promise.all(
     title: t.data.source,
     url: t.data.url,
     urlLabel: t.data.url ? new URL(t.data.url).hostname.replace(/^www\./, "") : undefined,
-    note: t.data.translated ? "Oversatt fra norsk" : undefined,
+    note: t.data.translated ? "Omsett frå norsk" : undefined,
     quote: t.data.quote,
     Content: (await t.render()).Content,
   })),
@@ -23,9 +23,9 @@ const entries: ReferenceEntry[] = await Promise.all(
 <ReferenceListPage
   locale="no"
   altUrl="/en/testimonials"
-  title="Erfaringer fra praksis · EmendaKit"
-  description="Tilbakemeldinger og erfaringer med EmendaKit anafylaksiskrin fra avdelinger og klinikker som bruker det, blant annet Helse Førde."
-  heading="Erfaringer fra praksis."
-  lede="Tilbakemeldinger fra avdelinger og klinikker som bruker skrinet."
+  title="Erfaringar frå praksis · EmendaKit"
+  description="Tilbakemeldingar og erfaringar med EmendaKit anafylaksiskrin frå avdelingar og klinikkar som brukar det, mellom anna Helse Førde."
+  heading="Erfaringar frå praksis."
+  lede="Tilbakemeldingar frå avdelingar og klinikkar som brukar skrinet."
   entries={entries}
 />

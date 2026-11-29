@@ -1,0 +1,302 @@
+---
+/**
+ * Condensed partners / press / testimonials block for the About page in
+ * both locales. Each row links to its full reference page.
+ */
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { getCollection } from "astro:content";
+import { formatDate, type Locale } from "~/lib/site";
+import fosenTools from "~/assets/logos/fosen-tools.png";
+import viljeHelseklynge from "~/assets/logos/vilje-helseklynge.png";
+import aksello from "~/assets/logos/aksello.png";
+import firda from "~/assets/logos/firda.svg";
+import helseForde from "~/assets/logos/helse-forde.svg";
+import sparebank1 from "~/assets/logos/sparebank1.svg";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const byLocale = ({ data }: { data: { locale: Locale } }) => data.locale === locale;
+// entry.id is the file name ("fosen-tools.no.mdx"); entry.slug is the slugified
+// form Astro uses for ids on the reference pages ("fosen-toolsno").
+const baseName = (id: string) => id.replace(/\.(no|en)\.mdx$/, "");
+
+// Logos keyed by partner slug and by press outlet (first segment of `outlet`).
+const partnerLogos: Record<string, { src: ImageMetadata; h: number }> = {
+  "fosen-tools": { src: fosenTools, h: 34 },
+  "vilje-helseklynge": { src: viljeHelseklynge, h: 60 },
+};
+const outletLogos: Record<string, { src: ImageMetadata; h: number }> = {
+  Aksello: { src: aksello, h: 22 },
+  Firda: { src: firda, h: 20 },
+  "Helse Førde": { src: helseForde, h: 30 },
+  Drivkraft: { src: sparebank1, h: 30 },
+};
+
+const partners = (await getCollection("partners", byLocale)).sort((a, b) => a.data.order - b.data.order);
+const press = (await getCollection("press", byLocale)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const testimonials = (await getCollection("testimonials", byLocale)).sort((a, b) => a.data.order - b.data.order);
+
+const featured = testimonials.find((t) => t.data.quote);
+const FeaturedContent = featured ? (await featured.render()).Content : null;
+const otherVoices = testimonials.filter((t) => t !== featured);
+
+const t = locale === "no"
+  ? {
+      partners: "Samarbeidspartnarar",
+      partnersAll: "Alle samarbeidspartnarar →",
+      partnersHref: "/samarbeidspartnere",
+      press: "Omtale",
+      pressAll: "All omtale →",
+      pressHref: "/omtale",
+      paywalled: "Krev abonnement",
+      testimonials: "Erfaringar frå praksis",
+      testimonialsAll: "Alle erfaringar →",
+      testimonialsHref: "/erfaringer",
+      more: "Fleire stemmer:",
+      translated: "Omsett frå norsk",
+    }
+  : {
+      partners: "Partners",
+      partnersAll: "All partners →",
+      partnersHref: "/en/partners",
+      press: "Press",
+      pressAll: "All coverage →",
+      pressHref: "/en/press",
+      paywalled: "Subscription required",
+      testimonials: "Experience from practice",
+      testimonialsAll: "All testimonials →",
+      testimonialsHref: "/en/testimonials",
+      more: "More voices:",
+      translated: "Translated from Norwegian",
+    };
+---
+
+<section class="digest" aria-labelledby="digest-partners">
+  <div class="container">
+    <div class="row">
+      <div class="row-head">
+        <h2 id="digest-partners">{t.partners}</h2>
+        <a href={t.partnersHref}>{t.partnersAll}</a>
+      </div>
+      <ul class="partners">
+        {partners.map((p) => {
+          const logo = partnerLogos[baseName(p.id)];
+          return (
+            <li>
+              <a href={p.data.url ?? `${t.partnersHref}#${p.slug}`} rel={p.data.url ? "noopener" : undefined} class="partner">
+                {logo
+                  ? <Image src={logo.src} alt={p.data.name} class="logo" style={`height:${logo.h}px`} />
+                  : <span class="wordmark">{p.data.name}</span>}
+              </a>
+              <p class="kicker">{p.data.role}</p>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+
+    <div class="row">
+      <div class="row-head">
+        <h2 id="digest-press">{t.press}</h2>
+        <a href={t.pressHref}>{t.pressAll}</a>
+      </div>
+      <ol class="press">
+        {press.map((p) => {
+          const outlet = p.data.outlet.split(" · ")[0];
+          const logo = outletLogos[outlet];
+          return (
+            <li>
+              <div class="outlet">
+                {logo
+                  ? <Image src={logo.src} alt={outlet} class="logo" style={`height:${logo.h}px`} />
+                  : <span class="wordmark">{outlet}</span>}
+              </div>
+              <div>
+                <p class="kicker">
+                  {formatDate(p.data.date, locale)}
+                  {p.data.paywalled && <span class="note">{t.paywalled}</span>}
+                </p>
+                <p class="name">
+                  {p.data.url
+                    ? <a href={p.data.url} rel="noopener">{p.data.title}</a>
+                    : p.data.title}
+                </p>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+
+    {featured && FeaturedContent && (
+      <div class="row">
+        <div class="row-head">
+          <h2 id="digest-testimonials">{t.testimonials}</h2>
+          <a href={t.testimonialsHref}>{t.testimonialsAll}</a>
+        </div>
+        <div class="testimonials">
+          <figure class="featured">
+            <blockquote><FeaturedContent /></blockquote>
+            <figcaption>
+              <span class="name">{featured.data.source}</span>
+              <span class="kicker">{featured.data.role}</span>
+              {featured.data.translated && <span class="note">{t.translated}</span>}
+            </figcaption>
+          </figure>
+          {otherVoices.length > 0 && (
+            <p class="more">
+              {t.more}{" "}
+              {otherVoices.map((v, i) => (
+                <>
+                  <a href={`${t.testimonialsHref}#${v.slug}`}>{v.data.source}</a>{i < otherVoices.length - 1 ? ", " : ""}
+                </>
+              ))}
+            </p>
+          )}
+        </div>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+  .digest {
+    padding: 8px 0 96px;
+    border-top: 1px solid var(--color-rule);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 1.1fr);
+    gap: 16px 56px;
+    align-items: start;
+    padding: 48px 0;
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .row:last-child { border-bottom: none; }
+  .row-head h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    font-size: clamp(26px, 3vw, 36px);
+    line-height: 1.08;
+    margin: 0 0 10px;
+    color: var(--color-ink);
+  }
+  .row-head a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-navy);
+  }
+  .row-head a:hover { text-decoration: underline; }
+
+  ul, ol { list-style: none; margin: 0; padding: 0; }
+  .kicker {
+    margin: 0 0 4px;
+    font-size: 14px;
+    color: var(--color-ink-3);
+  }
+  .name {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.4;
+    color: var(--color-ink);
+  }
+  .name a { color: inherit; }
+  .name a:hover { color: var(--color-navy); }
+  .note {
+    margin-left: 10px;
+    font-size: 13px;
+    color: var(--color-ink-3);
+  }
+  .logo {
+    display: block;
+    width: auto;
+    max-width: 100%;
+  }
+  .wordmark {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    font-size: 20px;
+    line-height: 1.2;
+    color: var(--color-ink);
+  }
+
+  /* partners: one tile per partner, logo sits on a fixed-height shelf */
+  .partners {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .partner {
+    display: flex;
+    align-items: center;
+    height: 64px;
+    margin-bottom: 10px;
+    color: inherit;
+  }
+  .partner:hover .wordmark { color: var(--color-navy); }
+  .partners .kicker { margin: 0; }
+
+  /* press: outlet logo column + headline */
+  .press li {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+    padding: 18px 0;
+    border-top: 1px solid var(--color-rule);
+  }
+  .press li:first-child { padding-top: 0; border-top: none; }
+  .outlet { display: flex; align-items: center; min-height: 24px; padding-top: 2px; }
+  .outlet .wordmark { font-size: 16px; }
+  .press .name { font-size: 16px; }
+
+  .featured { margin: 0; }
+  .featured blockquote {
+    margin: 0 0 14px;
+    padding-left: 24px;
+    border-left: 2px solid var(--color-cyan);
+    color: var(--color-ink);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  .featured blockquote :global(p) { margin: 0 0 14px; }
+  .featured blockquote :global(p:last-child) { margin-bottom: 0; }
+  .featured blockquote :global(p:first-child)::before { content: "«"; }
+  .featured blockquote :global(p:last-child)::after { content: "»"; }
+  .featured blockquote:lang(en) :global(p:first-child)::before { content: "“"; }
+  .featured blockquote:lang(en) :global(p:last-child)::after { content: "”"; }
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    align-items: baseline;
+    padding-left: 26px;
+  }
+  figcaption .name { font-size: 15px; font-weight: 500; }
+  figcaption .kicker { margin: 0; }
+  figcaption .note { margin-left: 0; }
+  .more {
+    margin: 20px 0 0;
+    padding-left: 26px;
+    font-size: 14px;
+    color: var(--color-ink-3);
+  }
+  .more a { color: var(--color-navy); font-weight: 500; }
+  .more a:hover { text-decoration: underline; }
+
+  @media (max-width: 860px) {
+    .row { grid-template-columns: 1fr; padding: 40px 0; }
+  }
+  @media (max-width: 640px) {
+    .container { padding: 0 20px; }
+    .partners { grid-template-columns: 1fr 1fr; }
+    .press li { grid-template-columns: 96px minmax(0, 1fr); gap: 16px; }
+  }
+</style>

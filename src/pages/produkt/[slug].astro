@@ -28,14 +28,14 @@ const orderHref = `/kontakt?emne=${encodeURIComponent(product.data.title)}`;
 
 const gallery = product.data.productNumber === 1
   ? [
-      { src: productHospitalStudio, alt: `${product.data.title}, innholdet i skrinet`, caption: "Innhold, åpent skrin" },
-      { src: productHospitalBackside, alt: `Baksiden av ${product.data.title} med nasjonalt anafylaksiflytskjema`, caption: "Flytskjema på baksiden" },
-      { src: productHolder, alt: "Veggfestet som følger med skrinet", caption: "Veggfeste inkludert" },
+      { src: productHospitalStudio, alt: `${product.data.title}, innhaldet i skrinet`, caption: "Innhald, ope skrin" },
+      { src: productHospitalBackside, alt: `Baksida av ${product.data.title} med nasjonalt anafylaksiflytskjema`, caption: "Flytskjema på baksida" },
+      { src: productHolder, alt: "Veggfestet som følgjer med skrinet", caption: "Veggfeste inkludert" },
     ]
   : [
-      { src: productDentistContents, alt: `${product.data.title}, innholdet i skrinet`, caption: "Innhold, åpent skrin" },
-      { src: productDentistBackside, alt: `Baksiden av ${product.data.title} med flytskjema tilpasset tannhelsetjenesten`, caption: "Flytskjema på baksiden" },
-      { src: productHolder, alt: "Veggfestet som følger med skrinet", caption: "Veggfeste inkludert" },
+      { src: productDentistContents, alt: `${product.data.title}, innhaldet i skrinet`, caption: "Innhald, ope skrin" },
+      { src: productDentistBackside, alt: `Baksida av ${product.data.title} med flytskjema tilpassa tannhelsetenesta`, caption: "Flytskjema på baksida" },
+      { src: productHolder, alt: "Veggfestet som følgjer med skrinet", caption: "Veggfeste inkludert" },
     ];
 ---
 
@@ -65,14 +65,14 @@ const gallery = product.data.productNumber === 1
       </p>
     </header>
 
-    <MediaCarousel slides={gallery} prevLabel="Forrige bilde" nextLabel="Neste bilde" />
+    <MediaCarousel slides={gallery} prevLabel="Førre bilete" nextLabel="Neste bilete" />
 
     <div class="prose">
       <Content />
     </div>
 
     <section class="specs">
-      <h2>Spesifikasjoner</h2>
+      <h2>Spesifikasjonar</h2>
       <dl>
         {product.data.specs.map((s) => (
           <>
@@ -96,9 +96,9 @@ const gallery = product.data.productNumber === 1
 
   <CTAStrip
     title={`Bestill ${product.data.title}`}
-    body={`${product.data.priceLabel} per skrin, 3 390 kr fra 5 skrin. Levering ${product.data.deliveryTime.toLowerCase()}.`}
+    body={`${product.data.priceLabel} per skrin, 3 390 kr frå 5 skrin. Levering ${product.data.deliveryTime.toLowerCase()}.`}
     primary={{ href: orderHref, label: "Bestill →" }}
-    secondary={{ href: "/opplaering", label: "Se opplæringsfilmer" }}
+    secondary={{ href: "/opplaering", label: "Sjå opplæringsfilmar" }}
   />
 </BaseLayout>
 

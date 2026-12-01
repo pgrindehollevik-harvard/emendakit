@@ -86,7 +86,7 @@ const products = (await getCollection("products", ({ data }) => data.locale === 
 
   <section class="founders">
     <div class="container">
-      <div class="founders-grid">
+      <div class="founders-grid" data-reveal style="--reveal-delay: 100ms">
         <FounderCard
           href="/en/about"
           image={kjerstiPhoto}

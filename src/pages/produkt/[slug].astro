@@ -30,12 +30,12 @@ const gallery = product.data.productNumber === 1
   ? [
       { src: productHospitalStudio, alt: `${product.data.title}, innhaldet i skrinet`, caption: "Innhald, ope skrin" },
       { src: productHospitalBackside, alt: `Baksida av ${product.data.title} med nasjonalt anafylaksiflytskjema`, caption: "Flytskjema på baksida" },
-      { src: productHolder, alt: "Veggfestet som følgjer med skrinet", caption: "Veggfeste inkludert" },
+      { src: productHolder, alt: "Veggfestet som følgjer med skrinet", caption: "Veggfeste og skruar inkludert" },
     ]
   : [
       { src: productDentistContents, alt: `${product.data.title}, innhaldet i skrinet`, caption: "Innhald, ope skrin" },
       { src: productDentistBackside, alt: `Baksida av ${product.data.title} med flytskjema tilpassa tannhelsetenesta`, caption: "Flytskjema på baksida" },
-      { src: productHolder, alt: "Veggfestet som følgjer med skrinet", caption: "Veggfeste inkludert" },
+      { src: productHolder, alt: "Veggfestet som følgjer med skrinet", caption: "Veggfeste og skruar inkludert" },
     ];
 ---
 
@@ -96,7 +96,7 @@ const gallery = product.data.productNumber === 1
 
   <CTAStrip
     title={`Bestill ${product.data.title}`}
-    body={`${product.data.priceLabel} per skrin, 3 390 kr frå 5 skrin. Levering ${product.data.deliveryTime.toLowerCase()}.`}
+    body={`${product.data.priceLabel} per skrin, 3 350 kr frå 5 skrin. Levering ${product.data.deliveryTime.toLowerCase()}.`}
     primary={{ href: orderHref, label: "Bestill →" }}
     secondary={{ href: "/opplaering", label: "Sjå opplæringsfilmar" }}
   />

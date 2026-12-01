@@ -23,13 +23,11 @@ const intents = no
       { key: "question", label: "Ta kontakt" },
       { key: "order", label: "Bestill skrin" },
       { key: "custom", label: "Tilpassa skrin" },
-      { key: "training", label: "Opplæring" },
     ]
   : [
       { key: "question", label: "Get in touch" },
       { key: "order", label: "Order kits" },
       { key: "custom", label: "Custom kit" },
-      { key: "training", label: "Training" },
     ];
 
 const t = no
@@ -40,8 +38,6 @@ const t = no
       pcs: "stk",
       needCustom: "og treng eit skrin tilpassa",
       customPlaceholder: "t.d. barn, ambulanse",
-      weAreAbout: "Vi er ca.",
-      staffTraining: "tilsette som treng opplæring i bruk av skrinet.",
       question: "Kva gjeld det?",
       name: "Namn",
       email: "E-post",
@@ -57,7 +53,7 @@ const t = no
       incVat: "inkl. mva",
       total: "Totalt",
       onRequest: "Pris etter avtale",
-      noMeds: "Skrinet blir levert utan legemiddel.",
+      noMeds: "Skrinet blir levert utan legemiddel og utstyr.",
       sending: "Sender …",
       error: "Noko gjekk galt under sendinga. Send oss ein e-post direkte:",
     }
@@ -68,8 +64,6 @@ const t = no
       pcs: "×",
       needCustom: "and need a kit adapted for",
       customPlaceholder: "e.g. children, ambulance",
-      weAreAbout: "We are about",
-      staffTraining: "staff who need training in using the kit.",
       question: "What is it about?",
       name: "Name",
       email: "Email",
@@ -85,7 +79,7 @@ const t = no
       incVat: "incl. VAT",
       total: "Total",
       onRequest: "Price on request",
-      noMeds: "The kit is delivered without medicines.",
+      noMeds: "The kit is delivered without medicines and equipment.",
       sending: "Sending …",
       error: "Something went wrong while sending. Please email us directly:",
     };
@@ -108,12 +102,6 @@ const copy = no
         after: "Kjersti tek kontakt innan éin verkedag.",
         success: "Takk. Kjersti tek kontakt innan éin verkedag.",
         subject: "Tilpassa skrin",
-      },
-      training: {
-        button: "Avtal opplæring",
-        after: "Forslag til tidspunkt innan éin verkedag.",
-        success: "Takk. Du får forslag til tidspunkt innan éin verkedag.",
-        subject: "Opplæring",
       },
       question: {
         button: "Send",
@@ -138,12 +126,6 @@ const copy = no
         after: "Kjersti gets in touch within one business day.",
         success: "Thank you. Kjersti gets in touch within one business day.",
         subject: "Custom kit",
-      },
-      training: {
-        button: "Arrange training",
-        after: "Proposed dates within one business day.",
-        success: "Thank you. You will get proposed dates within one business day.",
-        subject: "Training",
       },
       question: {
         button: "Send",
@@ -223,14 +205,6 @@ const config = JSON.stringify({
     </p>
   </div>
 
-  <div class="panel" data-for="training">
-    <p class="sentence">
-      {t.weAreAbout}
-      <input class="qty" name={no ? "Tal på tilsette" : "Number of staff"} type="number" inputmode="numeric" min="1" value="10" required aria-label={no ? "Tal på tilsette" : "Number of staff"} />
-      {t.staffTraining}
-    </p>
-  </div>
-
   <div class="panel" data-for="question">
     <div class="field">
       <label for="cf-question">{t.question}</label>
@@ -283,7 +257,7 @@ const config = JSON.stringify({
 </form>
 
 <script>
-  type Intent = "order" | "custom" | "training" | "question";
+  type Intent = "order" | "custom" | "question";
 
   const form = document.getElementById("contact-form") as HTMLFormElement | null;
   if (form) {
@@ -396,7 +370,6 @@ const config = JSON.stringify({
         product.value = match;
       } else if (/bestill|order/.test(r)) intent = "order";
       else if (/tilpass|custom/.test(r)) intent = "custom";
-      else if (/oppl|train/.test(r)) intent = "training";
     }
     render();
 

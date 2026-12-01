@@ -30,12 +30,12 @@ const gallery = product.data.productNumber === 1
   ? [
       { src: productHospitalStudio, alt: `${product.data.title}, contents of the kit`, caption: "Contents, open kit" },
       { src: productHospitalBackside, alt: `Back of ${product.data.title} with the Norwegian national anaphylaxis flowchart`, caption: "Flowchart on the back" },
-      { src: productHolder, alt: "Wall holder included with the kit", caption: "Wall holder included" },
+      { src: productHolder, alt: "Wall holder included with the kit", caption: "Wall holder and screws included" },
     ]
   : [
       { src: productDentistContents, alt: `${product.data.title}, contents of the kit`, caption: "Contents, open kit" },
       { src: productDentistBackside, alt: `Back of ${product.data.title} with the flowchart adapted to dental services`, caption: "Flowchart on the back" },
-      { src: productHolder, alt: "Wall holder included with the kit", caption: "Wall holder included" },
+      { src: productHolder, alt: "Wall holder included with the kit", caption: "Wall holder and screws included" },
     ];
 ---
 
@@ -96,7 +96,7 @@ const gallery = product.data.productNumber === 1
 
   <CTAStrip
     title={`Order ${product.data.title}`}
-    body={`${product.data.priceLabel} per kit, NOK 3,390 from 5 kits. Delivery ${product.data.deliveryTime.toLowerCase()}.`}
+    body={`${product.data.priceLabel} per kit, NOK 3,350 from 5 kits. Delivery ${product.data.deliveryTime.toLowerCase()}.`}
     primary={{ href: orderHref, label: "Order →" }}
     secondary={{ href: "/en/training", label: "See training videos" }}
   />

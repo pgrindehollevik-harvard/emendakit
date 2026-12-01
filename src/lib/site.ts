@@ -18,9 +18,9 @@ export const SITE = {
   /** Prisliste EmendaKit Anafylaksi, gjeldende fra 1. november 2026. NOK eks. mva. */
   prices: {
     tier1: 3590, // 1 til 4 skrin
-    tier2: 3390, // 5 til 49 skrin
+    tier2: 3350, // 5 til 50 skrin
     tier2From: 5,
-    quoteFrom: 50, // 50+ etter avtale
+    quoteFrom: 51, // over 50 etter avtale
     shipping: 249, // per ordre, 1 til 4 skrin
     /**
      * Fraktestimat frå 5 skrin, stadfesta ved bestilling. Bring «Pakke til bedrift»

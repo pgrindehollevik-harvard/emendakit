@@ -30,6 +30,11 @@ export const SITE = {
     shippingKgPerKit: 1.5, // 1,4 kg skrin pluss emballasje
     shippingBands: [[10, 425], [15, 480], [20, 540], [25, 600], [30, 660], [35, 725], [40, 790], [50, 910], [60, 1035], [70, 1165], [80, 1290]],
     vat: 0.25,
+    /**
+     * Mva blir først lagt til når selskapet er mva-registrert (plikt når omsetninga
+     * passerer 50 000 kr på tolv månader). Set true ved registrering.
+     */
+    vatRegistered: false,
   },
   /** "no" is Norwegian in nynorsk (language tag nn-NO); the key stays "no" for file names and routes. */
   defaultLocale: "no" as const,

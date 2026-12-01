@@ -57,7 +57,6 @@ const t = no
       exVat: "Totalt eks. mva",
       incVat: "inkl. mva",
       total: "Totalt",
-      vatNote: "EmendaKit er enno ikkje mva-registrert, så det kjem ikkje mva i tillegg.",
       onRequest: "Pris etter avtale",
       noMeds: "Skrinet blir levert utan legemiddel.",
       sending: "Sender …",
@@ -87,7 +86,6 @@ const t = no
       exVat: "Total ex. VAT",
       incVat: "incl. VAT",
       total: "Total",
-      vatNote: "EmendaKit is not yet VAT registered, so no VAT is added.",
       onRequest: "Price on request",
       noMeds: "The kit is delivered without medicines.",
       sending: "Sending …",
@@ -214,7 +212,7 @@ const config = JSON.stringify({
       {PRICES.vatRegistered && <dt data-row="inc">{t.incVat}</dt>}
       {PRICES.vatRegistered && <dd data-row="inc" class="total-inc"></dd>}
     </dl>
-    <p class="note">{t.noMeds} {!PRICES.vatRegistered && t.vatNote}</p>
+    <p class="note">{t.noMeds}</p>
   </div>
 
   <div class="panel" data-for="custom">

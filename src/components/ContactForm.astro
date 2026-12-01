@@ -56,6 +56,8 @@ const t = no
       agreed: "etter avtale",
       exVat: "Totalt eks. mva",
       incVat: "inkl. mva",
+      total: "Totalt",
+      vatNote: "EmendaKit er enno ikkje mva-registrert, så det kjem ikkje mva i tillegg.",
       onRequest: "Pris etter avtale",
       noMeds: "Skrinet blir levert utan legemiddel.",
       sending: "Sender …",
@@ -84,6 +86,8 @@ const t = no
       agreed: "agreed on order",
       exVat: "Total ex. VAT",
       incVat: "incl. VAT",
+      total: "Total",
+      vatNote: "EmendaKit is not yet VAT registered, so no VAT is added.",
       onRequest: "Price on request",
       noMeds: "The kit is delivered without medicines.",
       sending: "Sending …",
@@ -164,7 +168,7 @@ const config = JSON.stringify({
     unit: no ? "Pris per skrin" : "Price per kit",
     shipping: t.shipping,
     shippingEstimated: t.shippingEstimated,
-    exVat: t.exVat,
+    exVat: PRICES.vatRegistered ? t.exVat : t.total,
     incVat: no ? "Totalt inkl. mva" : "Total incl. VAT",
     agreed: t.agreed,
     onRequest: t.onRequest,
@@ -205,12 +209,12 @@ const config = JSON.stringify({
       <dt class="total-shipping-label">{t.shipping}</dt>
       <dd class="total-shipping"></dd>
       <dd class="total-shipping-note" hidden>{t.shippingNote}</dd>
-      <dt class="sum">{t.exVat}</dt>
+      <dt class="sum">{PRICES.vatRegistered ? t.exVat : t.total}</dt>
       <dd class="sum total-ex"></dd>
-      <dt data-row="inc">{t.incVat}</dt>
-      <dd data-row="inc" class="total-inc"></dd>
+      {PRICES.vatRegistered && <dt data-row="inc">{t.incVat}</dt>}
+      {PRICES.vatRegistered && <dd data-row="inc" class="total-inc"></dd>}
     </dl>
-    <p class="note">{t.noMeds}</p>
+    <p class="note">{t.noMeds} {!PRICES.vatRegistered && t.vatNote}</p>
   </div>
 
   <div class="panel" data-for="custom">
@@ -292,7 +296,7 @@ const config = JSON.stringify({
     const endpoint = form.dataset.endpoint!;
     const P = cfg.prices as {
       tier1: number; tier2: number; tier2From: number; quoteFrom: number; shipping: number;
-      shippingKgPerKit: number; shippingBands: [number, number][]; vat: number;
+      shippingKgPerKit: number; shippingBands: [number, number][]; vat: number; vatRegistered: boolean;
     };
     const L = cfg.labels as Record<string, string>;
 
@@ -427,7 +431,7 @@ const config = JSON.stringify({
           data[L.unit] = kr(p.unit);
           data[p.estimated ? L.shippingEstimated : L.shipping] = kr(p.shipping);
           data[L.exVat] = kr(p.ex);
-          data[L.incVat] = kr(p.inc);
+          if (P.vatRegistered) data[L.incVat] = kr(p.inc);
         } else {
           data[L.unit] = L.onRequest;
         }

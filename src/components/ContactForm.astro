@@ -52,7 +52,6 @@ const t = no
       perKit: "per skrin",
       shipping: "Frakt",
       shippingEstimated: "Frakt, estimert",
-      shippingNote: "Rekna ut frå vekta på sendinga. Vi stadfestar frakta ved bestilling.",
       agreed: "etter avtale",
       exVat: "Totalt eks. mva",
       incVat: "inkl. mva",
@@ -81,7 +80,6 @@ const t = no
       perKit: "per kit",
       shipping: "Shipping",
       shippingEstimated: "Shipping, estimated",
-      shippingNote: "Based on the shipment weight. We confirm shipping on order.",
       agreed: "agreed on order",
       exVat: "Total ex. VAT",
       incVat: "incl. VAT",
@@ -206,7 +204,6 @@ const config = JSON.stringify({
       <dd data-row="kits" class="total-kits"></dd>
       <dt class="total-shipping-label">{t.shipping}</dt>
       <dd class="total-shipping"></dd>
-      <dd class="total-shipping-note" hidden>{t.shippingNote}</dd>
       <dt class="sum">{PRICES.vatRegistered ? t.exVat : t.total}</dt>
       <dd class="sum total-ex"></dd>
       {PRICES.vatRegistered && <dt data-row="inc">{t.incVat}</dt>}
@@ -348,7 +345,6 @@ const config = JSON.stringify({
       const p = price();
       const box = form.querySelector<HTMLElement>(".total")!;
       box.classList.toggle("is-quote", p === null);
-      box.querySelector<HTMLElement>(".total-shipping-note")!.hidden = !p?.estimated;
       if (!p) {
         text(".total-shipping-label", L.shipping);
         text(".total-shipping", L.agreed);
@@ -585,13 +581,6 @@ const config = JSON.stringify({
     text-align: right;
     color: var(--color-ink);
     font-variant-numeric: tabular-nums;
-  }
-  .total .total-shipping-note {
-    grid-column: 1 / -1;
-    margin-top: -4px;
-    text-align: left;
-    font-size: 13px;
-    color: var(--color-ink-3);
   }
   .total .sum {
     padding-top: 10px;
